@@ -1,0 +1,57 @@
+% !TEX TS-program = LuaLaTeX+se
+% !TEX encoding = UTF-8
+
+%notes: NABC brackets ([[, ]]): drawn as high as the neumes they enclose
+%notes: (also across syllables), at the same distance from the neume ink on
+%notes: both sides, left out of the 'neume' alignment, next syllable kept
+%notes: clear of them; their distances; two voices and another font.
+
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\geometry{a4paper}
+\usepackage[allowdeprecated=false]{gregoriotex}
+\usepackage{fullpage}
+\setmainfont[
+    Path = ../../../fonts/ ,
+    Extension = .otf ,
+    UprightFont = *-Regular ,
+    UprightFeatures = { SmallCapsFont = *SC-Regular } ,
+    BoldFont = *-Bold ,
+    BoldFeatures = { SmallCapsFont = *SC-Bold } ,
+    ItalicFont = *-Italic ,
+    ItalicFeatures = { SmallCapsFont = *SC-Italic } ,
+    BoldItalicFont = *-BoldItalic ,
+    BoldItalicFeatures = { SmallCapsFont = *SC-BoldItalic } ,
+    Ligatures = TeX
+]{Alegreya}
+
+\gresetnabcfont[1]{gregall}{12}
+
+\listfiles
+\begin{document}
+
+\section*{neume alignment}
+\gresetnabcalignment{neume}
+\gregorioscore[a]{nabc-brackets}
+
+\section*{full alignment}
+\gresetnabcalignment{full}
+\gregorioscore[a]{nabc-brackets}
+
+\section*{neume alignment, changed distances}
+\gresetnabcalignment{neume}
+\begingroup
+\grechangedim{nabcbracketsep}{0.1 cm}{scalable}%
+\grechangedim{nabcbracketrulethickness}{0.03 cm}{scalable}%
+\grechangedim{nabcbrackethookwidth}{0.12 cm}{scalable}%
+\grechangedim{nabcbracketovershoot}{0 cm}{scalable}%
+\grechangedim{nabcbracketminheight}{0.5 cm}{scalable}%
+\gregorioscore[a]{nabc-brackets}
+\endgroup
+
+\section*{two voices (gregall above, grelaon below), with gabc brackets}
+\gresetnabcfont[2]{grelaon}{10}
+\gregorioscore[a]{nabc-brackets-two}
+
+\end{document}
