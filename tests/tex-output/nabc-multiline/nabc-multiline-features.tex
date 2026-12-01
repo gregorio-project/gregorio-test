@@ -1,0 +1,71 @@
+% !TEX TS-program = LuaLaTeX+se
+% !TEX encoding = UTF-8
+
+% Test for multi-line NABC interactions:
+% - preamble global skip-alterations default inherited by voices 3 & 4
+% - global and per-voice alignment overrides for voices 3 & 4
+% - mixed visibility (visible, invisible, phantom) on intermediate rows
+% - vertical stack spacing via \grechangedim, \grechangenextscorelinedim, and \gresetnabcstackseparation
+% - hX shifts (hp, ha), initial, and invisible lines/notes
+
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\geometry{a4paper,margin=1.5cm}
+\usepackage[allowdeprecated=false]{gregoriotex}
+\setmainfont[
+    Path = ../../../fonts/ ,
+    Extension = .otf ,
+    UprightFont = *-Regular ,
+    UprightFeatures = { SmallCapsFont = *SC-Regular } ,
+    BoldFont = *-Bold ,
+    BoldFeatures = { SmallCapsFont = *SC-Bold } ,
+    ItalicFont = *-Italic ,
+    ItalicFeatures = { SmallCapsFont = *SC-Italic } ,
+    BoldItalicFont = *-BoldItalic ,
+    BoldItalicFeatures = { SmallCapsFont = *SC-BoldItalic } ,
+    Ligatures = TeX
+]{Alegreya}
+
+% Global defaults set BEFORE any 3/4-voice score is loaded:
+\gresetnabcalignment{neume}
+\gresetnabcskipalterations{true}
+
+\gresetnabcfont[1]{gregall}{8}
+\gresetnabcfont[2]{grelaon}{8}
+\gresetnabcfont[3]{gresgmodern}{8}
+\gresetnabcfont[4]{gregall}{9}
+\grechangestyle{abovelinesnabc}{\color{blue}}
+\grechangestyle{belowlinesnabc}{\color{red}}
+
+\listfiles
+\begin{document}
+
+\section*{1. Inherited global alignment/skip-alterations + hX + initial}
+\gresetnabclines{1,3}{2,4}
+\gregorioscore[a]{nabc-multiline-features}
+
+\section*{2. Per-voice stack separation and GSP dim adjustment}
+{\grechangedim{abovelinesnabcstackseparation}{0.65cm}{scalable}%
+ \grechangedim{belowlinesnabcstackseparation}{0.65cm}{scalable}%
+ \gresetnabcstackseparation{4}{0.85cm}%
+ \gresetnabcalignment[3]{full}%
+ \gresetnabcalignment[4]{neume}%
+ \gregorioscore[a]{nabc-multiline-features}}
+
+\section*{3. Per-line dim override via \texttt{\char`\\grechangenextscorelinedim}}
+{\grechangenextscorelinedim{1}{abovelinesnabcstackseparation}{0.85cm}{scalable}%
+ \grechangenextscorelinedim{1}{belowlinesnabcstackseparation}{0.85cm}{scalable}%
+ \gregorioscore[a]{nabc-multiline-features}}
+
+\section*{4. Mixed visibility (voice 1 invisible, voice 2 phantom, 3 \& 4 visible)}
+{\gresetnabc{1}{invisible}%
+ \gresetnabc{2}{phantom}%
+ \gregorioscore[a]{nabc-multiline-features}}
+
+\section*{5. Hidden staff lines and notes with 4 NABC lines}
+{\gresetlines{invisible}%
+ \gresetnotes{invisible}%
+ \gregorioscore[a]{nabc-multiline-features}}
+
+\end{document}

@@ -1,0 +1,5 @@
+name: nabc multiline test;
+nabc-lines: 4;
+%%
+(c4) Al(fg|vi|ta|pe|cl)le(gh|pe|vi|cl|to)lu(hg|cl|pe|to|vi)ia,(g.|ta|vi|pu|ta) (,)
+<alt>alt</alt>Dó(h|vi||pe|cl)mi(g|cl|ta||pu)nus(f|ta|pe|cl|vi) (::)
