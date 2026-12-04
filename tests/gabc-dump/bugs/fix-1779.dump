@@ -38,6 +38,7 @@
          type                   1 (GRE_NOTE)
          pitch                  g
          shape                  8 (S_VIRGA)
+         TeX string             "\GreVarBraceSavePos{1}{1}{1}\GreSlur{10}{1}{1}{\GreVarBraceLength{1}}{}{11}"
 =====================================================================
    type                      0 (GRE_SYLLABLE)
    position                  4 (WORD_ONE_SYLLABLE)
@@ -83,6 +84,7 @@
          type                   1 (GRE_NOTE)
          pitch                  g
          shape                  8 (S_VIRGA)
+         TeX string             "\GreVarBraceSavePos{2}{0}{1}\GreSlur{8}{-1}{0}{\GreVarBraceLength{2}}{}{9}"
 =====================================================================
    type                      0 (GRE_SYLLABLE)
    position                  4 (WORD_ONE_SYLLABLE)
@@ -124,6 +126,7 @@
          type                   1 (GRE_NOTE)
          pitch                  g
          shape                  18 (S_STROPHA)
+         TeX string             "\GreVarBraceSavePos{3}{2}{1}\GreSlur{10}{1}{2}{\GreVarBraceLength{3}}{}{11}"
 =====================================================================
    type                      0 (GRE_SYLLABLE)
    position                  4 (WORD_ONE_SYLLABLE)
@@ -169,6 +172,7 @@
          type                   1 (GRE_NOTE)
          pitch                  g
          shape                  18 (S_STROPHA)
+         TeX string             "\GreVarBraceSavePos{4}{1}{1}\GreSlur{8}{-1}{1}{\GreVarBraceLength{4}}{}{9}"
 =====================================================================
    type                      0 (GRE_SYLLABLE)
    position                  4 (WORD_ONE_SYLLABLE)
@@ -210,6 +214,7 @@
          type                   1 (GRE_NOTE)
          pitch                  g
          shape                  8 (S_VIRGA)
+         TeX string             "\GreVarBraceSavePos{5}{0}{1}\GreSlur{10}{1}{0}{\GreVarBraceLength{5}}{}{11}"
 ---------------------------------------------------------------------
      type                    3 (GRE_ELEMENT)
 - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -242,6 +247,7 @@
          type                   1 (GRE_NOTE)
          pitch                  g
          shape                  18 (S_STROPHA)
+         TeX string             "\GreSlur{8}{-1}{2}{2mm}{1mm}{}"
 ---------------------------------------------------------------------
      type                    3 (GRE_ELEMENT)
 - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
