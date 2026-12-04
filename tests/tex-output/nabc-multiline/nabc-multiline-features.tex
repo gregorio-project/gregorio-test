@@ -5,7 +5,7 @@
 % - preamble global skip-alterations default inherited by voices 3 & 4
 % - global and per-voice alignment overrides for voices 3 & 4
 % - mixed visibility (visible, invisible, phantom) on intermediate rows
-% - vertical stack spacing via \grechangedim, \grechangenextscorelinedim, and \gresetnabcstackseparation
+% - vertical stack spacing via \grechangedim and \grechangenextscorelinedim
 % - hX shifts (hp, ha), initial, and invisible lines/notes
 
 \documentclass[11pt]{article}
@@ -45,10 +45,9 @@
 \gresetnabclines{1,3}{2,4}
 \gregorioscore[a]{nabc-multiline-features}
 
-\section*{2. Per-voice stack separation and GSP dim adjustment}
+\section*{2. GSP stack separation adjustment and per-voice alignment}
 {\grechangedim{abovelinesnabcstackseparation}{0.65cm}{scalable}%
  \grechangedim{belowlinesnabcstackseparation}{0.65cm}{scalable}%
- \gresetnabcstackseparation{4}{0.85cm}%
  \gresetnabcalignment[3]{full}%
  \gresetnabcalignment[4]{neume}%
  \gregorioscore[a]{nabc-multiline-features}}
