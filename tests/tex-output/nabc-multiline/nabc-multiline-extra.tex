@@ -1,0 +1,45 @@
+% !TEX TS-program = LuaLaTeX+se
+% !TEX encoding = UTF-8
+
+% Test for multi-line NABC outside the main stacking cases:
+% - \GreNABCChar for voices 1 to 4 in running text, outside of any score
+% - three rows below the staff, with hX codes on the outermost row
+
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\geometry{a4paper,margin=1.5cm}
+\usepackage[allowdeprecated=false]{gregoriotex}
+\setmainfont[
+    Path = ../../../fonts/ ,
+    Extension = .otf ,
+    UprightFont = *-Regular ,
+    UprightFeatures = { SmallCapsFont = *SC-Regular } ,
+    BoldFont = *-Bold ,
+    BoldFeatures = { SmallCapsFont = *SC-Bold } ,
+    ItalicFont = *-Italic ,
+    ItalicFeatures = { SmallCapsFont = *SC-Italic } ,
+    BoldItalicFont = *-BoldItalic ,
+    BoldItalicFeatures = { SmallCapsFont = *SC-BoldItalic } ,
+    Ligatures = TeX
+]{Alegreya}
+
+\gresetnabcfont[1]{gregall}{8}
+\gresetnabcfont[2]{grelaon}{8}
+\gresetnabcfont[4]{gregall}{10}
+\grechangestyle{abovelinesnabc}{\color{blue}}
+\grechangestyle{belowlinesnabc}{\color{red}}
+
+\listfiles
+\begin{document}
+
+\section*{1. NABC characters in running text}
+Voice 1: \GreNABCChar[1]{vi}, voice 2: \GreNABCChar[2]{pe},
+voice 3 (default font): \GreNABCChar[3]{cl} and \GreNABCChar[3]{ta},
+voice 4: \GreNABCChar[4]{to}.
+
+\section*{2. Three rows below the staff, hX on the outermost row}
+\gresetnabclines{}{1,2,3}
+\gregorioscore[a]{nabc-multiline-extra}
+
+\end{document}
