@@ -1,0 +1,9 @@
+name: slurs starting on bivirga, trivirga, distropha and tristropha;
+%%
+(c4)
+a(gvv[oslur:1{]) b(h[oslur:1}])
+c(gvvv[uslur:0{]) d(h[uslur:0}])
+e(gss[oslur:2{]) f(h[oslur:2}])
+g(gsss[uslur:1{]) h(h[uslur:1}])
+i(gvv[oslur:0{]h[oslur:0}])
+j(gss[uslur:2;2mm,1mm]h) (::)
