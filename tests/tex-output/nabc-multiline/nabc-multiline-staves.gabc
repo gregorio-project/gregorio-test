@@ -1,0 +1,7 @@
+name: nabc multiline staves test;
+nabc-lines: 4;
+%%
+(c4) Al(fg|vi|ta|pe|cl)le(gh|pe|vi|cl|to)lu(hg|cl|pe|to|vi)ia,(g.|ta|vi|pu|ta) (,) Dó(h|vi|ta|pe|cl)mi(g|cl|ta|vi|pu)nus(f|ta|pe|cl|vi) (;) (z)
+Al(fg|vi|ta|pe|cl)le(gh|pe|vi|cl|to)lu(hg|cl|pe|to|vi)ia,(g.|ta|vi|pu|ta) (,) Dó(h|vi|ta|pe|cl)mi(g|cl|ta|vi|pu)nus(f|ta|pe|cl|vi) (;) (z)
+Al(fg|vi|ta|pe|cl)le(gh|pe|vi|cl|to)lu(hg|cl|pe|to|vi)ia,(g.|ta|vi|pu|ta) (,) Dó(h|vi|ta|pe|cl)mi(g|cl|ta|vi|pu)nus(f|ta|pe|cl|vi) (;) (z)
+Al(fg|vi|ta|pe|cl)le(gh|pe|vi|cl|to)lu(hg|cl|pe|to|vi)ia.(g.|ta|vi|pu|ta) (::)
