@@ -1,0 +1,24 @@
+%%%%%%%%%%%%%%%%%%
+%% TeXLive 2016 compatibility
+\ifdefined\pagewidth                   \let\pdfpagewidth       \pagewidth                  \fi
+\ifdefined\pageheight                  \let\pdfpageheight      \pageheight                 \fi
+%%%%%%%%%%%%%%%%%%
+
+\pdfpagewidth210mm
+\pdfpageheight297mm
+\input gregoriotex
+\gre@allowdeprecatedfalse
+\font\alegreya = [../../../fonts/Alegreya-Regular.otf] at 11pt\relax
+\alegreya
+
+\gresetnabcfont[1]{gregall}{8}%
+\gresetnabcfont[2]{grelaon}{8}%
+\gresetnabcfont[3]{gresgmodern}{8}%
+\gresetnabcfont[4]{gregall}{10}%
+
+\gregorioscore[a]{nabc-multiline}
+
+\gresetnabcvoices{1,2}{3,4}
+\gregorioscore[a]{nabc-multiline}
+
+\bye
