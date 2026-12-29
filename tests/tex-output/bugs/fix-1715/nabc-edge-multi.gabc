@@ -1,0 +1,6 @@
+name: NABC multi-element spacing edge cases;
+nabc-lines: 2;
+%%
+(c3) a(g|peG/to/pf/cl|pe/to/pf/cl) ba(g|un|vi|h/i/j/k|cl|cl) (;)
+ca(g|peG/to/pf/cl/tr|pe/to/pf/cl/tr|h|pu|ta) da(g|un|vi) (;)
+e(g|peG/to/pf/cl/tr|pe/to/pf/cl/tr) (,) fa(g|un|vi|h/i/j/k|cl|cl) (::)

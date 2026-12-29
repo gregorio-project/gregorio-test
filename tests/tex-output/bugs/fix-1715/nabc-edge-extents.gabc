@@ -1,0 +1,6 @@
+name: NABC box extent edge cases (above/below letters and backtick/slash offsets);
+nabc-lines: 2;
+%%
+(c3) a(g|pulst2/pulst8|talssm2lsim8) b(g|un|vi) (;)
+c(g|peG/to/pf````|pe/to/pf````) d(g|````un|````vi) (;)
+e(g|peG/to/pf|pe/to/pf) f(g|//un|//vi) (::)
