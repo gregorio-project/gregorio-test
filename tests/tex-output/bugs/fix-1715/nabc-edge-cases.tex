@@ -1,0 +1,60 @@
+% !TEX TS-program = LuaLaTeX+se
+% !TEX encoding = UTF-8
+
+% Regression tests for NABC inter-syllable minimum-gap edge cases (follow-up
+% to issue #1715):
+%   1) Multi-element NABC in next syllable, in current syllable, and across a bar.
+%   2) Left significative letters in neume alignment mode (with and without
+%      \gresetnabcskipalterations{true}).
+%   3) Wide above/below significative letters and leading/trailing backtick/slash
+%      offsets inside NABC boxes.
+%   4) \gresetnotes{phantom} and \gresetnotes{hphantom} wrapping notes+NABC.
+
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage[allowdeprecated=false]{gregoriotex}
+\setmainfont[
+    Path = ../../../../fonts/ ,
+    Extension = .otf ,
+    UprightFont = *-Regular ,
+    UprightFeatures = { SmallCapsFont = *SC-Regular } ,
+    BoldFont = *-Bold ,
+    BoldFeatures = { SmallCapsFont = *SC-Bold } ,
+    ItalicFont = *-Italic ,
+    ItalicFeatures = { SmallCapsFont = *SC-Italic } ,
+    BoldItalicFont = *-BoldItalic ,
+    BoldItalicFeatures = { SmallCapsFont = *SC-BoldItalic } ,
+    Ligatures = TeX
+]{Alegreya}
+
+\grechangedim{baselineskip}{65pt}{scalable}
+\gresetnabcalignment{neume}
+\gresetnabcfont[1]{grelaon}{8}
+\gresetinitiallines{0}
+
+\listfiles
+\begin{document}
+
+\section*{1. Multi-element NABC (next, current, across bar)}
+\gregorioscore[a]{nabc-edge-multi}
+
+\section*{2. Neume alignment left significative letters (skipalterations=true)}
+\gresetnabcskipalterations{true}
+\gregorioscore[a]{nabc-edge-neume}
+\gresetnabcskipalterations{false}
+
+\section*{3. Wide above/below letters and backtick/slash offsets}
+\gregorioscore[a]{nabc-edge-extents}
+
+\section*{4. Notes visibility: phantom}
+\gresetnotes{phantom}
+\gregorioscore[a]{nabc-edge-multi}
+
+\section*{5. Notes visibility: hphantom}
+\gresetnotes{hphantom}
+\gregorioscore[a]{nabc-edge-multi}
+
+\gresetnotes{visible}
+
+\end{document}
