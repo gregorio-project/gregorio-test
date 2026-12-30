@@ -1,0 +1,34 @@
+% Invisible notes must keep lyrics and above-lines text aligned as with
+% visible notes, also when every NABC voice is hidden (the notes then used to
+% be dropped without setting their alignment center).
+\documentclass[12pt]{article}
+\usepackage[margin=1cm]{geometry}
+\usepackage{fontspec}
+\pagestyle{empty}
+\usepackage[autocompile]{gregoriotex}
+
+\grechangedim{abovelinestextraise}{3ex}{scalable}
+\gresetnabcfont[1]{grelaon}{8}%
+\gresetnabcfont[2]{gregall}{8}%
+\grechangestyle{nabc}{}
+\grechangestyle{belowlinesnabc}{\color{red}}
+
+\begin{document}
+
+\gresetclef{invisible}
+\gresetlines{invisible}
+\gresetnotes{invisible}
+\grechangedim{noclefspace}{0pt}{scalable}
+
+\section{No NABC, NABC voices left visible}
+\gregorioscore{tollite-portas-no-nabc}
+
+\section{No NABC, NABC voices 1 and 2 invisible}
+{\gresetnabc{1}{invisible}\gresetnabc{2}{invisible}%
+\gregorioscore{tollite-portas-no-nabc}}
+
+\section{NABC score, voices 1 and 2 invisible}
+{\gresetnabc{1}{invisible}\gresetnabc{2}{invisible}%
+\gregorioscore{tollite-portas}}
+
+\end{document}
