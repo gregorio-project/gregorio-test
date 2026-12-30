@@ -1,0 +1,39 @@
+% Regression for gregorio-project/gregorio#1665. Each six-note field
+% becomes two elements. Its pu must cover the entire field, not just five notes.
+\documentclass{article}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage[allowdeprecated=false]{gregoriotex}
+\pagestyle{empty}
+\gresetinitiallines{0}
+\begin{document}
+
+\section*{Six notes per segment}
+\verb+word(ababab|pu|cdcdcd|pu)+
+\subsection*{Left alignment}
+\gresetnabcalignment{full}[left]
+\gregorioscore[a]{nabc-segments-issue}
+
+\subsection*{Centered on all six notes (full)}
+\gresetnabcalignment{full}[center]
+\gregorioscore[a]{nabc-segments-issue}
+
+\subsection*{Centered on all six notes (neume)}
+\gresetnabcalignment{neume}[center]
+\gregorioscore[a]{nabc-segments-issue}
+
+\subsection*{Separate final notes: center on five notes only}
+\verb+word(ababa|pu|b||cdcdc|pu|d|)+
+\gresetnabcalignment{full}[center]
+\gregorioscore[a]{nabc-segments-split}
+
+\subsection*{Wide centered neumes must not overlap}
+\gregorioscore[a]{nabc-segments-gap}
+
+\newpage
+\section*{Break only between the two six-note segments}
+% Force a break at every eligible element boundary, including the ones
+% normally protected by the minimum number of notes at either end.
+\gresetunbreakablesyllablenotes{0}{0}{0}
+\grechangecount{endofelementpenalty}{-10000}
+\gregorioscore[a]{nabc-segments-issue}
+\end{document}
