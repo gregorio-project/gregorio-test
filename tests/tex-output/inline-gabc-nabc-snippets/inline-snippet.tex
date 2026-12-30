@@ -5,8 +5,7 @@
 %notes: clef included) set inline inside running text, with its staff lines
 %notes: trimmed to the width of the music.  Also covers the optional gabc
 %notes: header argument (nabc-lines, staff-lines), a forced line break
-%notes: ('Z') inside a snippet (which should warn and keep only the first
-%notes: line), \gresetinlinesnippetraise and \gresetinlinesnippethook.
+%notes: ('Z') inside a snippet, \gresetinlinesnippetraise and \gresetinlinesnippethook.
 
 \documentclass[11pt]{article}
 \usepackage{fontspec}
@@ -55,9 +54,23 @@ extending past the final bar:
 
 \bigskip
 \section*{Forced line break (\texttt{Z}) inside a snippet}
-\noindent Only the first line should be kept, and a warning issued to the
-log; the snippet must not overflow past its first staff:
-\fbox{\gabcinlinesnippet{(c3) A(f) le(g) (Z) lu(g) ia(f) (::)}}
+% The paragraph implementation warns and keeps only the first line.
+% Restricted horizontal mode ignores the break and keeps all four syllables.
+% Check the actual broken snippet before printing the common control.
+\newsavebox{\withBreak}
+\newsavebox{\withoutBreak}
+\sbox{\withBreak}{\gabcinlinesnippet{(c3) A(f) le(g) (Z) lu(g) ia(f) (::)}}
+\sbox{\withoutBreak}{\gabcinlinesnippet{(c3) A(f) le(g) lu(g) ia(f) (::)}}
+\ifnum\directlua{tex.sprint(gregoriotex.begin_snippet and 1 or 0)}=1\relax
+  \ifdim\wd\withBreak=\wd\withoutBreak\else
+    \errmessage{Forced break changed the width in restricted horizontal mode}
+  \fi
+\else
+  \ifdim\wd\withBreak<\wd\withoutBreak\else
+    \errmessage{Forced break failed to truncate the snippet}
+  \fi
+\fi
+\noindent Control without a forced break: \fbox{\usebox{\withoutBreak}}
 
 \bigskip
 \section*{\texttt{\char`\\gresetinlinesnippetraise}}

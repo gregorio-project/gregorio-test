@@ -49,4 +49,21 @@ and that the line continues normally after the neume.
 in sequence, and the same with NABC:
 \gabcneumesnippet[1]{f|vi}\gabcneumesnippet[1]{g|pu}\gabcneumesnippet[1]{h|to}
 
+\section*{Adjacent snippets with wide NABC neumes}
+% A whole-page image comparison can miss a small local overlap.
+\newsavebox{\bareNote}
+\newsavebox{\aboveNote}
+\newsavebox{\belowNote}
+\sbox{\bareNote}{\gabcneumesnippet{f}}
+\sbox{\aboveNote}{\gabcneumesnippet[1]{f|pe}}
+\sbox{\belowNote}{\gabcneumesnippet[2]{f|pu|pe}}
+\ifdim\wd\aboveNote>\wd\bareNote\else
+  \errmessage{Upper NABC voice did not widen the snippet}
+\fi
+\ifdim\wd\belowNote>\wd\bareNote\else
+  \errmessage{Lower NABC voice did not widen the snippet}
+\fi
+\noindent\usebox{\aboveNote}\usebox{\aboveNote}\usebox{\aboveNote}%
+\qquad\usebox{\belowNote}\usebox{\belowNote}\usebox{\belowNote}
+
 \end{document}
