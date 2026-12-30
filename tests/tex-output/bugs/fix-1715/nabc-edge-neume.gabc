@@ -1,0 +1,7 @@
+name: NABC neume alignment left-overflow edge cases;
+nabc-lines: 2;
+%%
+(f3) a(g|peG/to/pf|pe/to/pf) b(g|unltqm4|vilsal1lss7) (,)
+c(g|peG/to/pf|pe/to/pf) d(g|unltsp1lsc7|talsi7lse4) (;)
+e(g|peG/to/pf|pe/to/pf) f(exg|unltqm4|vilsal1lss7) (,)
+g(g|peG/to/pf|pe/to/pf) h(exg|unltsp1lsc7|talsi7lse4) (::)
