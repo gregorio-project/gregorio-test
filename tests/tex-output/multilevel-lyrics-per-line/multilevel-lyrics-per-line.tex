@@ -5,16 +5,16 @@
 
 \setlength{\parindent}{0pt}
 \gresetinitiallines{0}
-% the extra text levels push the baseline down, so a staff with
+% the extra text verses push the baseline down, so a staff with
 % several of them is taller than baselineskip: separate staves by lineskip
 \grechangedim{lineskip}{0.25 cm plus 1pt}{scalable}
 
-\section*{Per-line \texttt{extratextheight}}
-Line 2 uses \verb|\grechangenextscorelinedim{2}{extratextheight}{1 cm}{scalable}|;
+\section*{Per-line \texttt{extraverseheight}}
+Line 2 uses \verb|\grechangenextscorelinedim{2}{extraverseheight}{1 cm}{scalable}|;
 lines 1 and 3 use the default.  The paragraph after the score must not overlap
 the stack of the last line.
 
-\grechangenextscorelinedim{2}{extratextheight}{1 cm}{scalable}%
+\grechangenextscorelinedim{2}{extraverseheight}{1 cm}{scalable}%
 \gabcsnippet{Ma|Ma|Ma(f)ter|ter|ter(g) pu| cas| a(h)rís|tís|má(g)si|si|bi(f)ma,|ma,|lis,(g) (z)
 Ma| Ma| Ma(f)ter|ter|ter(g) pu| cas| a(h)rís|tís|má(g)si|si|bi(f)ma,|ma,|lis,(g) (z)
 Ma| Ma| Ma(f)ter|ter|ter(g) pu| cas| a(h)rís|tís|má(g)si|si|bi(f)ma,|ma,|lis,(g) (::)}
