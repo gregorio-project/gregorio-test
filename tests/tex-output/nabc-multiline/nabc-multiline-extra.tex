@@ -42,4 +42,10 @@ voice 4: \GreNABCChar[4]{to}.
 \gresetnabcvoices{}{1,2,3}
 \gregorioscore[a]{nabc-multiline-extra}
 
+\section*{3. Independent spacing for three voices above the staff}
+\gresetnabcvoices{1,2,3}{}
+% First the inner voice, then the outer voice determines the required gap.
+\gresetinitiallines{0}
+\gregorioscore[a]{nabc-voice-spacing}
+
 \end{document}
